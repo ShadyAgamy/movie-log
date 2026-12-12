@@ -4,6 +4,11 @@ A movie tracking app (like Letterboxd) where users log the movies they watch. Br
 
 **Live:** [movie-log-sigma.vercel.app](https://movie-log-sigma.vercel.app)
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ea270beb-4974-44a3-bd45-50bc99b901ca" alt="Home page with popular movies" width="48%" />
+  <img src="https://github.com/user-attachments/assets/9ae68c5d-b8a7-47b8-b2d2-ccca4929c6b3" alt="Movie detail page" width="48%" />
+</p>
+
 ## Features
 
 **Done**
@@ -11,10 +16,11 @@ A movie tracking app (like Letterboxd) where users log the movies they watch. Br
 - Popular movies on the home page, with infinite scroll
 - Movie detail pages (`/movies/[id]`) with rating, runtime, genres, and more
 - Cached TMDB responses, loading states, and custom 404 and error pages
+- Sign up and sign in
 
 **Planned**
 
-- Sign in, with a protected dashboard
+- Sign out, and a protected dashboard
 - Watchlist, and marking movies as watched
 - Ratings and reviews
 - Public profile page
@@ -26,26 +32,31 @@ A movie tracking app (like Letterboxd) where users log the movies they watch. Br
 - Tailwind CSS 4
 - [TMDB API](https://developer.themoviedb.org) for movie data
 - Postgres on Neon + Drizzle ORM
+- Custom email and password auth, written from scratch (no auth library), passwords hashed with bcrypt
 - Deployed on Vercel, with preview deploys for every PR
 
 ## How I built it
 
-I wrote the data fetching, caching, routing, API routes, and server logic myself. I used [Claude Code](https://claude.com/claude-code) as a pair-programmer: it handled most of the UI styling and reviewed my code. Commits it helped with are marked as co-authored.
+I wrote the data fetching, caching, routing, API routes, and server logic myself. I used [Claude Code](https://claude.com/claude-code) as a pair programmer to handle most of the UI styling. Commits it helped with are marked as co-authored.
 
 ## Running locally
 
 1. Get a free API read access token from [TMDB](https://www.themoviedb.org/settings/api).
-2. Create `.env.local` in the project root:
+2. Create a free Postgres database on [Neon](https://neon.tech) and copy its two connection strings: the direct one and the pooled one.
+3. Create `.env.local` in the project root:
 
    ```bash
    TMDB_TOKEN=your_tmdb_read_access_token
+   DATABASE_URL=your_neon_direct_connection_string
+   DATABASE_URL_POOLED=your_neon_pooled_connection_string
    ```
 
-3. Install and run:
+4. Install, create the database tables, and run:
 
    ```bash
    npm install
+   npx drizzle-kit migrate
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000).
+5. Open [http://localhost:3000](http://localhost:3000).
